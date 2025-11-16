@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime E-Commerce</title>
+  <link rel="stylesheet" href="style.css">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+</head>
+<body>
+  <header>
+    <h1>Anistick</h1>
+    <input type="text" id="search" placeholder="Search Anime...">
+    <div class="nav-links">
+      <a href="wishlist.html" id="wishlistLink">Wishlist (<span id="wishlistCount">0</span>)</a>
+      <a href="cart.html" id="cartLink">Cart (<span id="cartCount">0</span>)</a>
+      <a href="login.html" id="userGreeting"></a>
+      <a href="signup.html" onclick="logout()">Logout</a>
+    </div>
+    
+  </header>
+
+    
+  <div class="page-layout">
+    <main>
+      <h2>Products</h2>
+      <div id="product-list" class="product-grid"></div>
+    </main>
+    <aside class="filters">
+      <h2>Filters</h2>
+      <h3>Categories</h3>
+      <label><input type="checkbox" class="catFilter" value="One Piece"> One Piece</label><br>
+      <label><input type="checkbox" class="catFilter" value="JJK"> JJK</label><br>
+      <label><input type="checkbox" class="catFilter" value="Demon Slayer"> Demon Slayer</label>
+
+      <h3>Price Range</h3>
+      <input type="number" id="minPrice" placeholder="Min ₹" /> -
+      <input type="number" id="maxPrice" placeholder="Max ₹" />
+
+      <h3>Rating</h3>
+      <select id="ratingFilter">
+        <option value="">All</option>
+        <option value="4">4★ & up</option>
+        <option value="3">3★ & up</option>
+      </select>
+
+      <h3>Stock</h3>
+      <label><input type="checkbox" id="inStockOnly"> In Stock Only</label>
+
+      <button id="applyFiltersBtn">Apply Filters</button>
+      <button id="clearFiltersBtn">Clear Filters</button>
+    </aside>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details</title>
+  <link rel="stylesheet" href="style.css">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+</head>
+<body>
+  <header>
+    <h1>Anistick</h1>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="wishlist.html" id="wishlistLink">Wishlist (<span id="wishlistCount">0</span>)</a>
+      <a href="cart.html" id="cartLink">Cart (<span id="cartCount">0</span>)</a>
+    </div>
+  </header>
+
+  <main id="product-details"></main>
+
+  <script src="script.js"></script>
+  <script>
+    // Get product ID from URL
+    const params = new URLSearchParams(window.location.search);
+    const productId = parseInt(params.get("id"));
+
+    // Find product
+    const product = products.find(p => p.id === productId);
+
+    if (product) {
+      document.getElementById("product-details").innerHTML = `
+        <div class="product-page">
+          <img src="${product.img}" alt="${product.name}" class="big-img">
+          <div class="info">
+            <h2>${product.name}</h2>
+            <p><strong>Category:</strong> ${product.category}</p>
+            <p><strong>Price:</strong> ₹${product.price}</p>
+            <p><strong>Rating:</strong> ⭐ ${product.rating}</p>
+            <p>${product.description || "No description available."}</p>
+            <button onclick="addToCart(${product.id})">Add to Cart</button>
+            <button onclick="addToWishlist(${product.id})">Add to Wishlist</button>
+          </div>
+        </div>
+      `;
+    } else {
+      document.getElementById("product-details").innerHTML = `<p>Product not found.</p>`;
+    }
+
+    updateCounts();
+  </script>
+</body>
+</html>

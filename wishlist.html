@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist - ShopZone</title>
+  <link rel="stylesheet" href="style.css">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+</head>
+<body>
+  <header>
+    <h1>Anistick</h1>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="wishlist.html" id="wishlistLink">Wishlist (<span id="wishlistCount">0</span>)</a>
+      <a href="cart.html" id="cartLink">Cart (<span id="cartCount">0</span>)</a>
+    </div>
+  </header>
+
+  <main>
+    <h2>Your Wishlist</h2>
+    <div id="wishlistItems" class="product-grid"></div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const wishlistContainer = document.getElementById("wishlistItems");
+      if (wishlist.length === 0) {
+        wishlistContainer.innerHTML = "<p>Your wishlist is empty 😢</p>";
+        updateCounts();
+        return;
+      }
+
+      const wishlistProducts = products.filter(p => wishlist.includes(p.id));
+      wishlistContainer.innerHTML = wishlistProducts.map(p => `
+        <div class="product-card">
+          <a href="product.html?id=${p.id}">
+            <img src="${p.img}" alt="${p.name}">
+          </a>
+          <h3>${p.name}</h3>
+          <p>₹${p.price}</p>
+          <p>⭐ ${p.rating}</p>
+          <button onclick="addToCart(${p.id})">Add to Cart</button>
+          <button onclick="removeFromWishlist(${p.id})">Remove</button>
+        </div>
+      `).join("");
+
+      updateCounts();
+    });
+  </script>
+</body>
+</html>
